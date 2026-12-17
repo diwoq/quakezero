@@ -171,6 +171,8 @@ static const stCvar_t stCvars[] = {
     {ST_TAB_GAME, "Screen shake on hit", "cg_kickscale", ST_RANGE, 0.0f, 1.0f, 0.25f, NULL, 0, "Control the amount your screen shakes when you receive damage.", 0},
     {ST_TAB_GAME, "Screen bob on walk", "cg_bob", ST_RANGE, 0.0f, 1.0f, 0.25f, NULL, 0, "Control the amount your screen bobs when you move.", 0},
     {ST_TAB_GAME, "Screen Bob on Landing", "cg_fallKick", ST_BOOL, 0.0f, 1.0f, 0.0f, NULL, 0, "Toggles view bobbing when landing from a fall.", 0},
+    {ST_TAB_GAME, "Smooth Steps", "cg_smoothStep", ST_BOOL, 0.0f, 1.0f, 0.0f, NULL, 0, "Eases the camera up over stairs and slopes. Off, it jumps with your real eye height, so a shot while climbing goes where the crosshair is.", 0},
+    {ST_TAB_GAME, "Smooth Ducking", "cg_smoothDucking", ST_BOOL, 0.0f, 1.0f, 0.0f, NULL, 0, "Eases the camera as you crouch and stand. A shot uses the new eye height at once, so with this on the crosshair lags behind it for a moment. Off, the camera moves with the shot.", 0},
     {ST_TAB_GAME, "Switch on Pickup", "cg_autoswitch", ST_BOOL, 0.0f, 1.0f, 0.0f, NULL, 0, "Switch weapons automatically when you pickup a weapon.", 0},
     {ST_TAB_GAME, "Switch on Empty", "cg_switchonempty", ST_BOOL, 0.0f, 1.0f, 0.0f, NULL, 0, "Switch weapons automatically when you attempt to fire an empty weapon.", 0},
     {ST_TAB_GAME, "Switch to Empty", "cg_switchtoempty", ST_BOOL, 0.0f, 1.0f, 0.0f, NULL, 0, "Allow you to switch to an empty weapon, or ignore the switch request.", 0},

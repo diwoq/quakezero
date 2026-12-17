@@ -57,6 +57,8 @@ static const cvarHelp_t cvarHelp[] = {
     {"cg_gunZ", "moves the weapon in your hand down"},
     {"cg_bob", "how much the view bobs as you move"},
     {"cg_fallKick", "controls view bobbing when landing from a fall / 0: disabled / 1: enabled"},
+    {"cg_smoothStep", "eases the camera up stairs and slopes. Off, the camera jumps with the real eye height, so shots go where the crosshair is / 0: off / 1: on"},
+    {"cg_smoothDucking", "eases the camera while crouching and standing. A shot uses the new eye height at once, so with this on the crosshair lags for a moment / 0: off / 1: on"},
     {"cg_kickScale", "how much taking damage kicks the view"},
     {"cg_waterWarp", "warps the view under water"},
     {"cg_vignette", "darkens the edges of the screen"},
