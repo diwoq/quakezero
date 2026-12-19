@@ -2298,7 +2298,7 @@ qboolean Con_DismissSuggestions(void) {
     return qtrue;
 }
 
-qboolean Con_CompleteSuggestion(qboolean reverse) {
+qboolean Con_CompleteSuggestion(qboolean reverse, qboolean tab) {
     field_t* field = &g_consoleField;
     const char* prefix;
     int index;
@@ -2317,6 +2317,10 @@ qboolean Con_CompleteSuggestion(qboolean reverse) {
     prefix = field->buffer[0] == '/' ? "/" : (field->buffer[0] == '\\' || cl_allowConsoleChat->integer ? "\\" : "");
     Com_sprintf(field->buffer, sizeof(field->buffer), "%s%s", prefix, suggestions.matches[index].name);
     field->cursor = (int)strlen(field->buffer);
+    if (tab && suggestions.count == 1 && field->cursor < MAX_EDIT_LINE - 1) {
+        field->buffer[field->cursor++] = ' ';
+        field->buffer[field->cursor] = '\0';
+    }
     Q_strncpyz(suggestions.input, field->buffer, sizeof(suggestions.input));
     return qtrue;
 }

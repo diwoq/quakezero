@@ -672,14 +672,14 @@ void Console_Key(int key) {
     }
 
     if (key == K_TAB) {
-        if (!Con_CompleteSuggestion(keys[K_SHIFT].down)) {
+        if (!Con_CompleteSuggestion(keys[K_SHIFT].down, qtrue)) {
             Field_AutoComplete(&g_consoleField);
         }
         return;
     }
 
     if (key == K_UPARROW || key == K_KP_UPARROW || key == K_DOWNARROW || key == K_KP_DOWNARROW) {
-        if (Con_CompleteSuggestion(key == K_UPARROW || key == K_KP_UPARROW)) {
+        if (Con_CompleteSuggestion(key == K_UPARROW || key == K_KP_UPARROW, qfalse)) {
             return;
         }
     }
