@@ -459,16 +459,18 @@ enemyLightningBoltNew8
 	cull none
 	{
 		map gfx/misc/qz-osp/enm_lightning3pale.tga
-		blendfunc add
+		blendfunc GL_SRC_ALPHA GL_ONE
 		tcmod scale 2 1
 		tcMod scroll -5 0
 		rgbGen vertex
+		alphaGen identity
 	}
 	{
 		map gfx/misc/qz-osp/enm_lightning3pale.tga
-		blendfunc add
+		blendfunc GL_SRC_ALPHA GL_ONE
 		tcmod scale -1.3 -1
 		tcMod scroll -7.2 0
 		rgbGen vertex
+		alphaGen identity
 	}
 }
