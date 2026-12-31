@@ -414,7 +414,7 @@ void S_PaintChannels(float* out, int count) {
         }
     }
 
-    for (i = 0; i < numMixLoops; i++) {
+    for (i = 0; i < numMixLoops; i += mixLoops[i].hrtfMore + 1) {
         channel_t* ch = &mixLoops[i];
         const sfx_t* sc = ch->thesfx;
         int time = s_paintedtime;
@@ -425,7 +425,7 @@ void S_PaintChannels(float* out, int count) {
 
         while (time < end) {
             const int offset = time % sc->soundLength;
-            const int run = MIN(end - time, sc->soundLength - offset);
+            const int run = ch->hrtf ? end - time : MIN(end - time, sc->soundLength - offset);
 
             S_PaintChannel(ch, sc, &gain, run, offset, time - s_paintedtime, qtrue);
             time += run;
