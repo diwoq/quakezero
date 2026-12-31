@@ -980,6 +980,9 @@ typedef struct {
     qhandle_t gibForearm;
     qhandle_t gibIntestine;
     qhandle_t gibLeg;
+    qhandle_t gibBrightShader;
+    qhandle_t gibDimShader;
+    qhandle_t gibColorShader;
     qhandle_t gibSkull;
     qhandle_t gibBrain;
 
@@ -1722,6 +1725,8 @@ extern vmCvar_t cg_blood;
 
 extern vmCvar_t cg_gibCount;
 extern vmCvar_t cg_gibColor;
+extern vmCvar_t cg_workshopGibsBrightness;
+extern vmCvar_t cg_workshopGibsColor;
 extern vmCvar_t cg_gibJump;
 extern vmCvar_t cg_gibVelocity;
 extern vmCvar_t cg_gibVelocityRandomness;

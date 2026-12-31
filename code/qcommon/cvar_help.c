@@ -1737,6 +1737,8 @@ static const cvarHelp_t cvarHelp[] = {
     {"cg_gibGravity", "gravity on the gib spheres; 0 lets them fly straight"},
     {"cg_gibBounceFactor", "how much the gib spheres bounce, 0 to 1"},
     {"cg_gibColor", "colour of the gib spheres, as 0xRRGGBB; empty for the default"},
+    {"cg_workshopGibsBrightness", "Set the brightness of the body parts from the Workshop gibs pack, from 0.25 to 2. Use 1 for the original brightness."},
+    {"cg_workshopGibsColor", "colour of the body parts from the Workshop gibs pack, as 0xRRGGBB; empty for the original"},
     {"cg_gibSparksColor", "colour of the sparks the gib spheres leave, as 0xRRGGBB; empty for the default"},
     {"cg_gibSparksHighlight", "draws the gib sparks with the brighter tracer"},
     {"cg_gibSparksSize", "size of the gib sparks"},

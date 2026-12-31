@@ -227,6 +227,8 @@ vmCvar_t cg_blood;
 
 vmCvar_t cg_gibCount;
 vmCvar_t cg_gibColor;
+vmCvar_t cg_workshopGibsBrightness;
+vmCvar_t cg_workshopGibsColor;
 vmCvar_t cg_gibJump;
 vmCvar_t cg_gibVelocity;
 vmCvar_t cg_gibVelocityRandomness;
@@ -687,6 +689,8 @@ static cvarTable_t cvarTable[] = {
     {&cg_shadows, "cg_shadows", "1", CVAR_USERSAVE | CVAR_VM_CREATED | CVAR_REPLICATE | CVAR_ARCHIVE, "0", "1"},
     {&cg_gibCount, "cg_gibCount", "15", CVAR_USERSAVE | CVAR_ARCHIVE},
     {&cg_gibColor, "cg_gibColor", "", CVAR_USERSAVE | CVAR_ARCHIVE},
+    {&cg_workshopGibsBrightness, "cg_workshopGibsBrightness", "1", CVAR_USERSAVE | CVAR_ARCHIVE, "0.25", "2"},
+    {&cg_workshopGibsColor, "cg_workshopGibsColor", "", CVAR_USERSAVE | CVAR_ARCHIVE},
     {&cg_gibJump, "cg_gibJump", "0", CVAR_USERSAVE | CVAR_ARCHIVE},
     {&cg_gibVelocity, "cg_gibVelocity", "600", CVAR_USERSAVE | CVAR_ARCHIVE},
     {&cg_gibVelocityRandomness, "cg_gibVelocityRandomness", "250", CVAR_USERSAVE | CVAR_ARCHIVE},
@@ -2461,6 +2465,9 @@ static void CG_RegisterGraphics(void) {
         cgs.media.gibFist = trap_R_RegisterModel("dlc_gibs/fist.md3");
         cgs.media.gibLeg = trap_R_RegisterModel("dlc_gibs/leg.md3");
         cgs.media.gibFoot = trap_R_RegisterModel("dlc_gibs/foot.md3");
+        cgs.media.gibBrightShader = trap_R_RegisterShader("qzGibBright");
+        cgs.media.gibDimShader = trap_R_RegisterShader("qzGibDim");
+        cgs.media.gibColorShader = trap_R_RegisterShader("qzGibColor");
     }
 
     cgs.media.iceShardModel = trap_R_RegisterModel("models/gibs/sphere.md3");
