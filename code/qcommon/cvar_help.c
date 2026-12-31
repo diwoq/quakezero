@@ -460,6 +460,7 @@ static const cvarHelp_t cvarHelp[] = {
                         HV("1") "Next to your score\n"
                         HV("2") "Next to the FPS counter"},
     {"cg_forceEnemyModel", "model every enemy is drawn with; empty for their own"},
+    {"cg_forceEnemySounds", "model whose voice every enemy uses for jumps, pain, falls, deaths and taunts, such as doom; empty for their own"},
     {"cg_forceEnemySkin", "Sets the skin for all enemies, with or without " HC("cg_forceEnemyModel") ".\n"
                           HV("red") "Red team skin\n"
                           HV("blue") "Blue team skin\n"

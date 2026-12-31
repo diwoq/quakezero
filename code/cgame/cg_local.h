@@ -1874,6 +1874,7 @@ extern vmCvar_t s_playSoundVolume;
 extern vmCvar_t s_ownJumpVolume;
 extern vmCvar_t s_ownPainVolume;
 extern vmCvar_t cg_ownWeaponSounds;
+extern vmCvar_t cg_forceEnemySounds;
 
 extern vmCvar_t cg_chatbeep;
 extern vmCvar_t cg_teamChatBeep;
@@ -2157,6 +2158,7 @@ void CG_AddRefEntityWithPowerups(refEntity_t* ent, entityState_t* state, int tea
 void CG_NewClientInfo(int clientNum);
 void CG_PrefetchClient(int clientNum, const char* configstring);
 sfxHandle_t CG_CustomSound(int clientNum, const char* soundName);
+void CG_RegisterEnemySounds(void);
 
 qboolean CG_ShouldForceTeamSkin(int viewerTeam, int playerTeam);
 void CG_DomPointMarker(centity_t* cent);

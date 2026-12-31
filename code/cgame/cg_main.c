@@ -488,6 +488,7 @@ vmCvar_t s_playSoundVolume;
 vmCvar_t s_ownJumpVolume;
 vmCvar_t s_ownPainVolume;
 vmCvar_t cg_ownWeaponSounds;
+vmCvar_t cg_forceEnemySounds;
 
 vmCvar_t cg_weaponConfig;
 vmCvar_t cg_weaponConfig_g;
@@ -997,6 +998,7 @@ static cvarTable_t cvarTable[] = {
     {&s_ownJumpVolume, "s_ownJumpVolume", "1", CVAR_USERSAVE | CVAR_ARCHIVE | CVAR_CG_RANGE, "0", "1"},
     {&s_ownPainVolume, "s_ownPainVolume", "1", CVAR_USERSAVE | CVAR_ARCHIVE | CVAR_CG_RANGE, "0", "1"},
     {&cg_ownWeaponSounds, "cg_ownWeaponSounds", "0", CVAR_USERSAVE | CVAR_ARCHIVE | CVAR_CG_RANGE, "0", "1"},
+    {&cg_forceEnemySounds, "cg_forceEnemySounds", "", CVAR_USERSAVE | CVAR_ARCHIVE},
 
     {&cg_weaponConfig, "cg_weaponConfig", "", CVAR_USERSAVE | CVAR_REPLICATE | CVAR_ARCHIVE},
     {&cg_weaponConfig_g, "cg_weaponConfig_g", "", CVAR_USERSAVE | CVAR_REPLICATE | CVAR_ARCHIVE},
@@ -1235,6 +1237,7 @@ static void CG_HudCvarString(const char* name, char* buffer, int size) {
 }
 
 static int ownWeaponSounds;
+static int enemySoundsModCount;
 
 void CG_UpdateCvars(void) {
     static int seen = -1;
@@ -1253,6 +1256,10 @@ void CG_UpdateCvars(void) {
         if (ownWeaponSounds != cg_ownWeaponSounds.integer) {
             ownWeaponSounds = cg_ownWeaponSounds.integer;
             CG_RegisterOwnWeaponSounds();
+        }
+        if (enemySoundsModCount != cg_forceEnemySounds.modificationCount) {
+            enemySoundsModCount = cg_forceEnemySounds.modificationCount;
+            CG_RegisterEnemySounds();
         }
         if (cg_forceModelModCounts[0] != cg_forceTeamModel.modificationCount ||
             cg_forceModelModCounts[1] != cg_forceTeamSkin.modificationCount ||
@@ -3849,6 +3856,8 @@ void CG_Init(int serverMessageNum, int serverCommandSequence, int clientNum) {
     }
     ownWeaponSounds = cg_ownWeaponSounds.integer;
     CG_RegisterOwnWeaponSounds();
+    enemySoundsModCount = cg_forceEnemySounds.modificationCount;
+    CG_RegisterEnemySounds();
 
     if (trap_Cvar_VariableValue("com_build") != 0) {
         trap_S_RegisterSound("sound/vo/crash/39a.wav", qfalse);

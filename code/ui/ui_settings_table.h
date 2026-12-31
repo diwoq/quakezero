@@ -35,6 +35,7 @@ static const stOption_t stOpts_cg_freezetotals[] = {{"Off", "0"}, {"Score and Th
 static const stOption_t stOpts_cg_obituaryhighlight[] = {{"Off", "0"}, {"Red", "1"}, {"Green Kills", "2"}};
 static const stOption_t stOpts_cg_forceteamskin[] = {{"None", ""}, {"Red", "red"}, {"Blue", "blue"}, {"Bright", "bright"}, {"Sport", "sport"}, {"Sport (Red)", "sport_red"}, {"Sport (Blue)", "sport_blue"}, {"Fullbright", "fb"}};
 static const stOption_t stOpts_playerOutline[] = {{"Off", "0"}, {"Thin", "1"}, {"Medium", "2"}, {"Thick", "3"}};
+static const stOption_t stOpts_cg_forceEnemySounds[] = {{"Their Own", ""}, {"Anarki", "anarki"}, {"Biker", "biker"}, {"Bitterman", "bitterman"}, {"Bones", "bones"}, {"Crash", "crash"}, {"Doom", "doom"}, {"Grunt", "grunt"}, {"Hunter", "hunter"}, {"James", "james"}, {"Janet", "janet"}, {"Keel", "keel"}, {"Klesk", "klesk"}, {"Lucy", "lucy"}, {"Major", "major"}, {"Mynx", "mynx"}, {"Orbb", "orbb"}, {"Ranger", "ranger"}, {"Razor", "razor"}, {"Santa", "santa"}, {"Sarge", "sarge"}, {"Slash", "slash"}, {"Sorlag", "sorlag"}, {"Tank Jr.", "tankjr"}, {"Uriel", "uriel"}, {"Visor", "visor"}, {"Xaero", "xaero"}};
 static const stOption_t stOpts_cg_forceenemyskin[] = {{"None", ""}, {"Red", "red"}, {"Blue", "blue"}, {"Bright", "bright"}, {"Sport", "sport"}, {"Sport (Red)", "sport_red"}, {"Sport (Blue)", "sport_blue"}, {"Fullbright", "fb"}};
 static const stOption_t stOpts_cg_drawgun[] = {{"Hidden", "0"}, {"Normal", "1"}, {"Still", "2"}, {"Transparent", "3"}};
 static const stOption_t stOpts_cg_guny[] = {{"Default", "0"}, {"Left", "18"}, {"Center", "3"}, {"Right", "-10"}};
@@ -355,6 +356,7 @@ static const stCvar_t stCvars[] = {
     {ST_TAB_TEAM, "Team Damage Alpha", "cg_screendamagealpha_team", ST_RANGE, 0.0f, 255.0f, 5.0f, NULL, 0, "How strongly the screen flashes when a teammate hurts you. 0 turns it off.", 0},
     {ST_TAB_TEAM, "Force Enemy Model", "cg_forceenemymodel", ST_MODEL, 0.0f, 0.0f, 0.0f, NULL, 0, "Draw every enemy with this model. Empty keeps their own.", 1},
     {ST_TAB_TEAM, "Force Enemy Skin", "cg_forceenemyskin", ST_SELECT, 0.0f, 0.0f, 0.0f, stOpts_cg_forceenemyskin, 8, "Skin for every enemy. Bright and Fullbright are flat colors that are easy to spot; None keeps their own.", 1},
+    {ST_TAB_TEAM, "Force Enemy Sounds", "cg_forceEnemySounds", ST_SELECT, 0.0f, 0.0f, 0.0f, stOpts_cg_forceEnemySounds, 27, "Jumps, pains, deaths and taunts of every enemy, whatever model you see. Their Own keeps the ones of their model.", 1},
     {ST_TAB_TEAM, "Full Bright", "cg_fullbright", ST_BOOL, 0.0f, 1.0f, 0.0f, NULL, 0, "Use Full Bright skins on enemies.", 1},
     {ST_TAB_TEAM, "Enemy Head Color", "cg_enemyheadcolor", ST_RGB, 0.0f, 0.0f, 0.0f, NULL, 0, "Color of the forced enemy model's head.", 1},
     {ST_TAB_TEAM, "Enemy Upper Color", "cg_enemyuppercolor", ST_RGB, 0.0f, 0.0f, 0.0f, NULL, 0, "Color of the forced enemy model's torso.", 1},
