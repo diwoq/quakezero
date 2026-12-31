@@ -1707,6 +1707,7 @@ extern vmCvar_t cg_simpleItemsBob;
 extern vmCvar_t cg_simpleItemsHeightOffset;
 extern vmCvar_t cg_simpleItemsRadius;
 extern vmCvar_t cg_simpleItemsBrightness;
+extern vmCvar_t cg_simpleItemsOpacity;
 extern vmCvar_t cg_fov;
 extern vmCvar_t cg_zoomFov;
 extern vmCvar_t cg_thirdPersonRange;
