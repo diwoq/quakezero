@@ -585,7 +585,7 @@ static lateTurn_t cl_lateTurn;
 
 void CL_LateTurnMark(lateTurn_t* mark) {
     *mark = cl_lateTurn;
-    if (clc.demoplaying) {
+    if (clc.demoplaying || cl_paused->integer || (Key_GetCatcher() & ~0x10)) {
         mark->yawScale = mark->pitchScale = 0.0f;
         mark->guard = LATE_TURN_GUARD;
     }
