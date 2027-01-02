@@ -47,6 +47,9 @@ static const struct {
 void CG_InitBrightItems(void) {
     int i, j;
 
+    for (i = 0; i < (int)ARRAY_LEN(cgs.media.brightOutline); i++) {
+        cgs.media.brightOutline[i] = trap_R_RegisterShader(va("qzBrightOutline%i", i));
+    }
     brightShaders[0] = trap_R_RegisterShader("qzBrightWeapon");
     brightShaders[1] = trap_R_RegisterShader("qzBrightAlt");
     flagShaders[0] = trap_R_RegisterShader("qzBrightFlag");
@@ -99,6 +102,7 @@ void CG_AddBrightItem(refEntity_t* ent, int itemNum) {
     ent->customShader = shaders[cg_drawBrightItems.integer == 2 && shaders[1]];
     memcpy(ent->shaderRGBA, palette.items[itemNum], 4);
     trap_R_AddRefEntityToScene(ent);
+    CG_BrightOutline(ent, qfalse);
 }
 
 void CG_AddBrightFlag(refEntity_t* ent, powerup_t pw) {

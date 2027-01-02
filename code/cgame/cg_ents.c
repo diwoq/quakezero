@@ -812,7 +812,7 @@ static void CG_Item(centity_t* cent) {
         brightOnMap = CG_BrightWeapon(&ent, item->giTag, -1, BRIGHTWEAPON_ON_MAP);
         trap_R_AddRefEntityToScene(&ent);
         if (brightOnMap) {
-            CG_BrightWeaponOutline(&ent);
+            CG_BrightOutline(&ent, qtrue);
         }
     } else {
         CG_AddBrightItem(&ent, es->modelindex);
@@ -842,7 +842,7 @@ static void CG_Item(centity_t* cent) {
         CG_BrightWeapon(&barrel, item->giTag, -1, BRIGHTWEAPON_ON_MAP);
         trap_R_AddRefEntityToScene(&barrel);
         if (brightOnMap) {
-            CG_BrightWeaponOutline(&barrel);
+            CG_BrightOutline(&barrel, qtrue);
         }
     }
 

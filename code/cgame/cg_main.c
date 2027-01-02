@@ -415,6 +415,9 @@ vmCvar_t cg_fovAspect;
 vmCvar_t cg_cgazHeight;
 vmCvar_t cg_drawBrightItems;
 vmCvar_t cg_brightItemsConfig;
+vmCvar_t cg_brightItemsOutline;
+vmCvar_t cg_brightItemsOutlineColor;
+vmCvar_t cg_brightItemsOutlineEdge;
 vmCvar_t cg_brightWeaponsShader;
 vmCvar_t cg_drawBrightWeapons;
 vmCvar_t cg_brightWeaponsBrightness;
@@ -930,6 +933,9 @@ static cvarTable_t cvarTable[] = {
     {&cg_cgazHeight, "cg_cgazHeight", "8", CVAR_USERSAVE | CVAR_ARCHIVE, "1", "64"},
     {&cg_drawBrightItems, "cg_drawBrightItems", "0", CVAR_USERSAVE | CVAR_ARCHIVE, "0", "2"},
     {&cg_brightItemsConfig, "cg_brightItemsConfig", "default", CVAR_USERSAVE | CVAR_ARCHIVE},
+    {&cg_brightItemsOutline, "cg_brightItemsOutline", "0", CVAR_USERSAVE | CVAR_ARCHIVE, "0", "3"},
+    {&cg_brightItemsOutlineColor, "cg_brightItemsOutlineColor", "0xFFFFFFFF", CVAR_USERSAVE | CVAR_ARCHIVE},
+    {&cg_brightItemsOutlineEdge, "cg_brightItemsOutlineEdge", "0", CVAR_USERSAVE | CVAR_ARCHIVE, "0", "1"},
     {&cg_brightWeaponsShader, "cg_brightWeaponsShader", "1", CVAR_USERSAVE | CVAR_ARCHIVE, "1", "2"},
     {&cg_drawBrightWeapons, "cg_drawBrightWeapons", "0", CVAR_USERSAVE | CVAR_ARCHIVE},
     {&cg_brightWeaponsBrightness, "cg_brightWeaponsBrightness", "1.0", CVAR_USERSAVE | CVAR_ARCHIVE, "0.0", "1.0"},
