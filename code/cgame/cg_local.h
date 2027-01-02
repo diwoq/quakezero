@@ -1922,7 +1922,9 @@ extern vmCvar_t cg_drawCgaz;
 extern vmCvar_t cg_cgazY;
 extern vmCvar_t cg_fovAspect;
 extern vmCvar_t cg_cgazHeight;
+extern vmCvar_t cg_drawBrightItems;
 extern vmCvar_t cg_brightItemsConfig;
+extern vmCvar_t cg_brightWeaponsShader;
 extern vmCvar_t cg_drawBrightWeapons;
 extern vmCvar_t cg_brightWeaponsBrightness;
 extern vmCvar_t cg_brightWeaponsOutline;
@@ -2235,6 +2237,8 @@ typedef enum { BRIGHTWEAPON_ON_MAP, BRIGHTWEAPON_OWN_VIEW, BRIGHTWEAPON_CARRIED 
 qboolean CG_BrightWeapon(refEntity_t* ent, int weaponNum, int owner, brightWeapon_t kind);
 void CG_InitBrightItems(void);
 void CG_ApplyBrightWeapon(refEntity_t* ent, int weaponNum);
+void CG_AddBrightItem(refEntity_t* ent, int itemNum);
+void CG_AddBrightFlag(refEntity_t* ent, powerup_t pw);
 void CG_BrightWeaponOutline(const refEntity_t* ent);
 void CG_GrappleTrail(centity_t* owner, const centity_t* hook, const vec3_t start);
 void CG_MissileHitWall_DmgThrough(vec3_t origin, vec3_t dir, int weapon);

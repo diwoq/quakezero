@@ -3,7 +3,7 @@
 
 static brightPalette_t palette;
 static int flagItems[PW_NUM_POWERUPS];
-static qhandle_t brightShader;
+static qhandle_t brightShaders[2], flagShaders[2];
 
 static const struct {
     const char* classname;
@@ -47,7 +47,10 @@ static const struct {
 void CG_InitBrightItems(void) {
     int i, j;
 
-    brightShader = trap_R_RegisterShader("qzBrightWeapon");
+    brightShaders[0] = trap_R_RegisterShader("qzBrightWeapon");
+    brightShaders[1] = trap_R_RegisterShader("qzBrightAlt");
+    flagShaders[0] = trap_R_RegisterShader("qzBrightFlag");
+    flagShaders[1] = trap_R_RegisterShader("qzBrightFlagAlt");
 
     memset(flagItems, 0, sizeof(flagItems));
     memset(palette.items, 255, sizeof(palette.items));
@@ -79,6 +82,25 @@ void CG_InitBrightItems(void) {
 }
 
 void CG_ApplyBrightWeapon(refEntity_t* ent, int weaponNum) {
-    ent->customShader = brightShader;
+    ent->customShader = brightShaders[cg_brightWeaponsShader.integer == 2 && brightShaders[1]];
     Bright_WeaponColor(ent->shaderRGBA, palette.weapons[weaponNum], cg_brightWeaponsBrightness.value);
+}
+
+void CG_AddBrightItem(refEntity_t* ent, int itemNum) {
+    const gitem_t* item = &bg_itemlist[itemNum];
+    qboolean flag = item->giType == IT_TEAM &&
+        (item->giTag == PW_REDFLAG || item->giTag == PW_BLUEFLAG || item->giTag == PW_NEUTRALFLAG);
+    const qhandle_t* shaders = flag ? flagShaders : brightShaders;
+
+    if (!cg_drawBrightItems.integer) {
+        trap_R_AddRefEntityToScene(ent);
+        return;
+    }
+    ent->customShader = shaders[cg_drawBrightItems.integer == 2 && shaders[1]];
+    memcpy(ent->shaderRGBA, palette.items[itemNum], 4);
+    trap_R_AddRefEntityToScene(ent);
+}
+
+void CG_AddBrightFlag(refEntity_t* ent, powerup_t pw) {
+    CG_AddBrightItem(ent, flagItems[pw]);
 }
